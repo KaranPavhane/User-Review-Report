@@ -1,0 +1,34 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        title="Select Job ID Range"
+        draggable="true"
+        resizable="true"
+    >
+        <VBox class="sapUiMediumMargin">
+            
+            <HBox justifyContent="SpaceBetween">
+                <VBox width="48%">
+                    <Label text="From" design="Bold"/>
+                    <Input id="jobFrom" placeholder="Enter From Job ID"/>
+                </VBox>
+
+                <VBox width="48%">
+                    <Label text="To" design="Bold"/>
+                    <Input id="jobTo" placeholder="Enter To Job ID"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+
+        <beginButton>
+            <Button text="OK" type="Emphasized" press="onJobRangeConfirm"/>
+        </beginButton>
+
+        <endButton>
+            <Button text="Cancel" press="onJobRangeCancel"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

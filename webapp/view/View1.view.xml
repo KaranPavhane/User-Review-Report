@@ -1,0 +1,170 @@
+<mvc:View
+    controllerName="userreviewreport.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="page"
+        title="User Review Report"
+    >
+        <Panel
+            headerText="Filters"
+            class="sapUiMediumMargin"
+        >
+            <VBox>
+                <!-- Job ID Range -->
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginEnd"
+                >
+                    <!-- Job ID Block -->
+                    <HBox
+                        alignItems="Center"
+                        width="48%"
+                    >
+                        <Label
+                            text="Job ID"
+                            width="120px"
+                            design="Bold"
+                        />
+                        <Input
+                            id="JobIdFrom"
+                            placeholder="From"
+                            width="97%"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <Input
+                            id="JobIdTo"
+                            placeholder="To"
+                            width="97%"
+                        />
+                    </HBox>
+
+                    <!-- Username Block -->
+                    <HBox
+                        alignItems="Center"
+                        width="48%"
+                    >
+                        <Label
+                            text="User Name"
+                            width="120px"
+                            design="Bold"
+                        />
+                        <Input
+                            id="userNameId"
+                            width="100%"
+                            placeholder="Select User"
+                            showValueHelp="true"
+                            valueHelpRequest="onValueHelpUser"
+                        />
+                    </HBox>
+                </HBox>
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginEnd"
+                >
+                    <!-- T-Code Block -->
+                    <HBox
+                        alignItems="Center"
+                        width="48%"
+                    >
+                        <Label
+                            text="T-Code"
+                            width="120px"
+                            design="Bold"
+                        />
+                        <Input
+                            id="tCodeFrom"
+                            placeholder="From"
+                            width="97%"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <Input
+                            id="tCodeTo"
+                            placeholder="To"
+                            width="97%"
+                        />
+                    </HBox>
+
+                    <!-- Date Range Block -->
+                    <HBox
+                        alignItems="Center"
+                        width="48%"
+                    >
+                        <Label
+                            text="Date Range"
+                            width="120px"
+                            design="Bold"
+                        />
+                        <DateRangeSelection
+                            id="dateRangeId"
+                            width="100%"
+                        />
+                    </HBox>
+                </HBox>
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginEnd"
+                >
+                    <!-- View Type Block -->
+                    <HBox
+                        alignItems="Center"
+                        width="48%"
+                    >
+                        <Label
+                            text="View Type"
+                            width="120px"
+                            design="Bold"
+                        />
+                        <SegmentedButton
+                            width="100%"
+                            id="segmentButtonId"
+                            selectedKey="role"
+                            selectionChange="onSegmentChange"
+                        >
+                            <items>
+                                <SegmentedButtonItem
+                                    key="role"
+                                    width="120px"
+                                    text="Role Level"
+                                />
+                                <SegmentedButtonItem
+                                    key="tcode"
+                                    width="130px"
+                                    text="T-Code Level"
+                                />
+                            </items>
+                        </SegmentedButton>
+                    </HBox>
+
+                    <!-- Go Button Block -->
+                    <HBox />
+                </HBox>
+                <HBox width="100%">
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="Center"
+                        width="100%"
+                    >
+                        <Button
+                            text="Go"
+                            width="120px"
+                            type="Emphasized"
+                            press="onGoPress"
+                        />
+                    </HBox>
+                </HBox>
+            </VBox>
+        </Panel>
+
+        <table:Table
+            id="dataTable"
+            visible="false"
+            xmlns:table="sap.ui.table"
+        />
+    </Page>
+</mvc:View>
